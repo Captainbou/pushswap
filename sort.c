@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 19:31:39 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/16 20:28:17 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/16 22:36:48 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,8 +78,6 @@ int get_max_index(t_stack *b)
     int max;
     int index;
     
-    max = b->num;
-    index = b->index;
     while (b)
     {
         if(b->num > max)
@@ -113,11 +111,16 @@ int get_target_index(t_stack *b,int num)
     int target;
     int index;
     
-    target = b->num;
-    // ft_printf("%d\n",target);
-    index = b->index;
-    // ft_printf("%d\n",index);
-    // exit(0);
+    while (b)
+    {
+        if(b->num < num)
+        {
+            target = b->num;
+            index = b->index;
+            break;
+        }
+        b = b->next;
+    }
     while (b)
     {
         if(b->num > target && b->num < num)
@@ -241,8 +244,6 @@ void do_ra_rb(t_stack **a,t_stack **b, int index, int target_index)
 
 void push_target(t_stack **a, t_stack **b, int index, int target_index)
 {
-    // ft_printf("index  : %d index_target  : %d\n",index, target_index);
-    // ft_printf("size-a  : %d size-b  : %d\n",(*a)->size,(*b)->size);
     if(index > (*a)->size/2)
     {
         if(target_index > (*b)->size/2)
@@ -257,11 +258,7 @@ void push_target(t_stack **a, t_stack **b, int index, int target_index)
         else
             do_ra_rb(a, b,  index, target_index);
     }
-    // ft_printf("\n---------Before--------- \n");
-    // ft_stiter(*b,f);
     pb(a,b);
-    // ft_printf("\n---------After---------- \n");
-    // ft_stiter(*b,f);
 }
 int get_selected(t_stack *a,int index)
 {
@@ -272,6 +269,27 @@ int get_selected(t_stack *a,int index)
         a = a->next;
     }
     return (0);
+}
+void sort_if_three(t_stack **a)
+{
+    int first;
+    int second;
+    int third;
+
+    if(check_if_sorted(*a))
+        return ;
+    first = (*a)->num;
+    second = (*a)->next->num;
+    third = (*a)->next->next->num;
+    if (first > second && third > first)
+        sa(a,1);
+    if (second > third && first < third)
+    {
+        sa(a,1);
+        ra(a,1);
+    }
+    if (second < third && first > third)
+        ra(a,1);
 }
 
 void sort(t_stack **a, t_stack **b)
@@ -287,7 +305,7 @@ void sort(t_stack **a, t_stack **b)
         ft_index(a);
         ft_index(b);
         select = get_(*a,*b);
-        // ft_printf("best index = %d\n",select);
         push_target(a,b,select,get_target_index(*b,get_selected(*a,select)));
     }
+    sort_if_three(a);
 }
