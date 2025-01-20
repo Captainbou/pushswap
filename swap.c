@@ -12,16 +12,16 @@
 
 #include "push_swap.h"
 
-void swap(t_stack **stack)
+void	swap(t_stack **stack)
 {
-    t_stack *first;
-    t_stack *second;
-    
-    if(!*stack || !(*stack)->next)
-        return ;
-    first = *stack;
-    second = (*stack)->next;
-    *stack = second;
-    first->next = second->next;
-    second->next = first;
+	t_stack *first;
+	t_stack *second;
+
+	if (!*stack || !(*stack)->next)
+		return ;
+	first = *stack;
+	second = (*stack)->next;
+	*stack = second;
+	first->next = second->next;
+	second->next = first;
 }

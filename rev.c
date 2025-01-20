@@ -12,18 +12,18 @@
 
 #include "push_swap.h"
 
-void rev(t_stack **stack)
+void	rev(t_stack **stack)
 {
-    t_stack *first;
-    t_stack *last;
-    t_stack *prevlast;
-    
-    if(!stack)
-        return ;
-    first = *stack;
-    last = ft_stlast(*stack);
-    prevlast = ft_prevstlast(*stack);
-    *stack = first->next;
-    last->next = first;
-    first->next = NULL;
+	t_stack *first;
+	t_stack *last;
+	t_stack *prevlast;
+
+	if (!stack)
+		return ;
+	first = *stack;
+	last = ft_stlast(*stack);
+	prevlast = ft_prevstlast(*stack);
+	*stack = first->next;
+	last->next = first;
+	first->next = NULL;
 }

@@ -6,15 +6,15 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 20:31:26 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/15 21:42:02 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/20 18:18:26 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void rrb(t_stack **b, int flag)
+void	rrb(t_stack **b, int flag)
 {
-    revrev(b);
-    if (flag == 1)
-    ft_printf("rrb\n");
+	revrev(b);
+	if (flag == 1)
+		ft_printf("rrb\n");
 }

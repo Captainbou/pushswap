@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-void ss(t_stack **a, t_stack **b)
+void	ss(t_stack **a, t_stack **b)
 {
-    sa(a,2);
-    sb(b,2);
-    ft_printf("ss\n");
+	sa(a, 2);
+	sb(b, 2);
+	ft_printf("ss\n");
 }

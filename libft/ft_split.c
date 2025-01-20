@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/25 20:33:08 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/03 22:39:15 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/20 00:46:42 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ char	**ft_split(char const *s, char c)
 	char	**str;
 	int		count;
 
-	if (!s)
+	if (!s || !*s)
 		return (NULL);
 	count = count_words(s, c);
 	str = (char **)malloc((count + 1) * sizeof(char *));

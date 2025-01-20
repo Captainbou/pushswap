@@ -6,14 +6,14 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 20:25:41 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/15 21:38:35 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/20 18:17:07 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void pa(t_stack **a, t_stack **b)
+void	pa(t_stack **a, t_stack **b)
 {
-    push_pop(b,a);
-    ft_printf("pa\n");
+	push_pop(b, a);
+	ft_printf("pa\n");
 }

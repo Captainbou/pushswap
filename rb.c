@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-void rb(t_stack **b, int flag)
+void	rb(t_stack **b, int flag)
 {
-    rev(b);
-    if(flag == 1)
-    ft_printf("rb\n");
+	rev(b);
+	if (flag == 1)
+		ft_printf("rb\n");
 }

@@ -6,14 +6,14 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 20:27:24 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/15 21:38:30 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/20 18:17:12 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void pb(t_stack **a, t_stack **b)
+void	pb(t_stack **a, t_stack **b)
 {
-    push_pop(a,b);
-    ft_printf("pb\n");
+	push_pop(a, b);
+	ft_printf("pb\n");
 }
