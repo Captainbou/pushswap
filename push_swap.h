@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:35:03 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 20:10:24 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/20 22:06:16 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void				sa(t_stack **a, int flag);
 void				sb(t_stack **b, int flag);
 void				ss(t_stack **a, t_stack **b);
 int					check_if_sorted(t_stack *s);
-void				ft_atoi_ps(char *str, long *res, t_stack **a);
+void				ft_atoi_ps(char *str, long *res, t_stack **a, char **tmp);
 t_stack				*get_the_stack(int c, char **v);
 int					case_rra_rrb(int size_a, int size_b, int index_num,
 						int index_target);
@@ -80,4 +80,6 @@ void				rotate(t_stack **a);
 int					get_target(t_stack *b, int num);
 int					get_target_a(t_stack *a, int num);
 void				check_arg(char *str);
+void				ft_error_(t_stack **a, char **str);
+void				free_array(char **str);
 #endif

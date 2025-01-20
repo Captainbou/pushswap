@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 19:31:39 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 17:07:50 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/20 22:07:58 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,17 +60,21 @@ void	rotate(t_stack **a)
 
 	index = rotate_index(*a);
 	if (index > (*a)->size / 2)
+	{
 		while (index < (*a)->size)
 		{
 			rra(a, 1);
 			index++;
 		}
+	}
 	else
+	{
 		while (index > 0)
 		{
 			ra(a, 1);
 			index--;
 		}
+	}
 }
 
 void	sort(t_stack **a, t_stack **b)

@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:40:23 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 20:09:58 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/20 22:03:52 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,6 @@ void	ft_stclear(t_stack **lst)
 		*lst = temp;
 	}
 	*lst = NULL;
-}
-
-void	ft_error(t_stack **a)
-{
-	ft_putendl_fd("Error", 2);
-	ft_stclear(a);
-	exit(1);
 }
 
 int	check_duplicate(t_stack *a)

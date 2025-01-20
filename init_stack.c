@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 16:38:29 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 19:20:13 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/20 22:01:29 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,19 +63,19 @@ t_stack	*init_stack(char *str, int flag)
 	i = 0;
 	a = NULL;
 	tmp = ft_split(str, 32);
+	if (flag == 2)
+		free(str);
 	if (!tmp || !*tmp)
 		ft_error(&a);
 	while (tmp[i])
 	{
-		ft_atoi_ps(tmp[i], &num, &a);
+		ft_atoi_ps(tmp[i], &num, &a, tmp);
 		s = new_node(num);
 		if (!s)
-			ft_error(&a);
+			ft_error_(&a, tmp);
 		ft_stackadd_back(&a, s);
 		i++;
 	}
-	if (flag == 2)
-		free(str);
 	free_array(tmp);
 	return (a);
 }

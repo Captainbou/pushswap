@@ -12,21 +12,21 @@
 
 #include "push_swap.h"
 
-int get_max(int a, int b)
+int	get_max(int a, int b)
 {
-	if(a > b)
+	if (a > b)
 		return (a);
-	return(b);
+	return (b);
 }
 
 int	case_rra_rrb(int size_a, int size_b, int index_num, int index_target)
 {
-	return (get_max(size_a - index_num,size_b - index_target));
+	return (get_max(size_a - index_num, size_b - index_target));
 }
 
 int	case_ra_rb(int index_num, int index_target)
 {
-	return (get_max(index_num,index_target));
+	return (get_max(index_num, index_target));
 }
 
 int	case_rra_rb(int size_a, int index_num, int index_target)

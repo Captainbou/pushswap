@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-void check_arg(char *str)
+void	check_arg(char *str)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (str[i])
@@ -23,6 +23,6 @@ void check_arg(char *str)
 			return ;
 		i++;
 	}
-	ft_putendl_fd("Error",2);
+	ft_putendl_fd("Error", 2);
 	exit(1);
 }

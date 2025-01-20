@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 16:26:10 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 17:34:18 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/20 22:01:16 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	ft_skip(char *str, int *i, t_stack **a, int *sign)
 	}
 }
 
-void	ft_atoi_ps(char *str, long *res, t_stack **a)
+void	ft_atoi_ps(char *str, long *res, t_stack **a, char **tmp)
 {
 	int	sign;
 	int	i;
@@ -43,7 +43,7 @@ void	ft_atoi_ps(char *str, long *res, t_stack **a)
 			i++;
 		}
 		else
-			ft_error(a);
+			ft_error_(a, tmp);
 	}
 	if ((*res * sign) < -2147483648 || (*res * sign) > 2147483647)
 		ft_error(a);
