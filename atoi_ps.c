@@ -6,13 +6,13 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 16:26:10 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 22:01:16 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/20 22:23:26 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_skip(char *str, int *i, t_stack **a, int *sign)
+int	ft_skip(char *str, int *i, int *sign)
 {
 	while ((str[*i] >= 9 && str[*i] <= 13) || str[*i] == 32)
 		*i += 1;
@@ -22,8 +22,9 @@ void	ft_skip(char *str, int *i, t_stack **a, int *sign)
 			*sign = -1;
 		*i += 1;
 		if (!str[*i])
-			ft_error(a);
+			return (0);
 	}
+	return (1);
 }
 
 void	ft_atoi_ps(char *str, long *res, t_stack **a, char **tmp)
@@ -34,7 +35,8 @@ void	ft_atoi_ps(char *str, long *res, t_stack **a, char **tmp)
 	sign = 1;
 	*res = 0;
 	i = 0;
-	ft_skip(str, &i, a, &sign);
+	if (!ft_skip(str, &i, &sign))
+		ft_error_(a, tmp);
 	while (str[i])
 	{
 		if (ft_isdigit(str[i]))
