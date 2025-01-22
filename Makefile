@@ -1,27 +1,39 @@
 NAME = push_swap
+NAME_B = checker
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SRC = pa.c rra.c sort.c actions.c pb.c ra.c rrb.c  sort_utils.c atoi_ps.c process.c rb.c rrr.c ss.c cases.c push_pop.c rev.c sa.c swap.c init_stack.c revrev.c sb.c target.c push_swap.c rr.c size_index.c check_arg.c error.c
+SRC = mandatory/pa.c mandatory/rra.c mandatory/sort.c mandatory/actions.c mandatory/pb.c mandatory/ra.c mandatory/rrb.c mandatory/sort_utils.c mandatory/atoi_ps.c mandatory/process.c mandatory/rb.c mandatory/rrr.c mandatory/cases.c mandatory/push_pop.c mandatory/rev.c mandatory/sa.c mandatory/swap.c mandatory/init_stack.c mandatory/revrev.c mandatory/target.c mandatory/push_swap.c mandatory/rr.c mandatory/size_index.c mandatory/error.c mandatory/init_utils.c
+SRC_B = bonus/atoi_ps_bonus.c bonus/pa_bonus.c bonus/rev_bonus.c bonus/sa_bonus.c bonus/pb_bonus.c bonus/revrev_bonus.c bonus/sb_bonus.c bonus/checker_bonus.c bonus/push_pop_bonus.c bonus/rr_bonus.c bonus/ss_bonus.c bonus/error_bonus.c bonus/rra_bonus.c bonus/swap_bonus.c bonus/init_stack_bonus.c bonus/ra_bonus.c bonus/rrb_bonus.c bonus/init_utils_bonus.c bonus/rb_bonus.c bonus/rrr_bonus.c bonus/checker_utils.c
 OBJ = $(SRC:.c=.o)
+OBJ_B = $(SRC_B:.c=.o)
 
 all: libft $(NAME)
 	
 $(NAME): $(OBJ) 
 	$(CC) $(CFLAGS) $(OBJ) libft/libft.a -o $(NAME)
 
-%.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -c $< 
+$(NAME_B): $(OBJ_B) 
+	$(CC) $(CFLAGS) $(OBJ_B) libft/libft.a -o $(NAME_B)
+
+
+mandatory/%.o: mandatory/%.c push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+bonus/%.o: bonus/%.c push_swap_bonus.h
+	$(CC) $(CFLAGS) -c $< -o $@
+	
+bonus: libft $(NAME_B)
 
 libft:
 	make -C libft
 
 clean:
 	make clean -C libft
-	rm -f $(OBJ) $(OBJB)
+	rm -f $(OBJ) $(OBJ_B)
 
 fclean: clean
 	make fclean -C libft
-	rm -f $(NAME)
+	rm -f $(NAME) $(NAME_B)
 
 re: fclean all
 

@@ -1,28 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   error.c                                            :+:      :+:    :+:   */
+/*   sa_bonus.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/20 22:03:08 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 22:04:01 by zbouchra         ###   ########.fr       */
+/*   Created: 2025/01/15 20:32:53 by zbouchra          #+#    #+#             */
+/*   Updated: 2025/01/22 00:31:54 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "push_swap_bonus.h"
 
-void	ft_error_(t_stack **a, char **str)
+void	sa(t_stack **a)
 {
-	free_array(str);
-	ft_putendl_fd("Error", 2);
-	ft_stclear(a);
-	exit(1);
-}
-
-void	ft_error(t_stack **a)
-{
-	ft_putendl_fd("Error", 2);
-	ft_stclear(a);
-	exit(1);
+	swap(a);
 }

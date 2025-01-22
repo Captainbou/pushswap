@@ -1,30 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_swap.c                                        :+:      :+:    :+:   */
+/*   checker_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/09 14:40:23 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 22:03:52 by zbouchra         ###   ########.fr       */
+/*   Created: 2025/01/21 16:22:03 by zbouchra          #+#    #+#             */
+/*   Updated: 2025/01/22 16:54:01 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "push_swap_bonus.h"
 
-void	ft_stclear(t_stack **lst)
+void	ft_listen(t_stack **a, t_stack **b)
 {
-	t_stack	*temp;
+	char	*str;
+	char	**tmp;
 
-	if (!lst)
+	str = ft_listen_helper(a, b);
+	if (!str)
 		return ;
-	while (*lst)
-	{
-		temp = (*lst)->next;
-		free(*lst);
-		*lst = temp;
-	}
-	*lst = NULL;
+	tmp = ft_split(str, '\n');
+	if (!tmp)
+		ft_err_(str, a, b);
+	do_process(tmp, a, b);
 }
 
 int	check_duplicate(t_stack *a)
@@ -47,6 +46,8 @@ int	check_duplicate(t_stack *a)
 
 int	check_if_sorted(t_stack *s)
 {
+	if (!s)
+		return (0);
 	while (s->next)
 	{
 		if (s->num > s->next->num)
@@ -56,18 +57,35 @@ int	check_if_sorted(t_stack *s)
 	return (1);
 }
 
+int	ft_size(t_stack *stack)
+{
+	int	i;
+
+	i = 0;
+	if (!stack)
+		return (i);
+	while (stack)
+	{
+		i++;
+		stack = stack->next;
+	}
+	return (i);
+}
+
 int	main(int c, char **v)
 {
 	t_stack	*a;
 	t_stack	*b;
 
-	if (v[1])
-		check_arg(v[1]);
 	a = get_the_stack(c, v);
 	b = NULL;
 	if (!check_duplicate(a))
 		ft_error(&a);
-	if (!check_if_sorted(a))
-		sort(&a, &b);
+	ft_listen(&a, &b);
+	if (check_if_sorted(a) && !ft_size(b))
+		ft_printf("OK\n");
+	else
+		ft_printf("KO\n");
 	ft_stclear(&a);
+	ft_stclear(&b);
 }

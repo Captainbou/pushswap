@@ -6,14 +6,14 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:35:03 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 22:06:16 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/21 23:16:29 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "./libft/libft.h"
+# include "../libft/libft.h"
 
 typedef struct s_stack
 {
@@ -82,4 +82,6 @@ int					get_target_a(t_stack *a, int num);
 void				check_arg(char *str);
 void				ft_error_(t_stack **a, char **str);
 void				free_array(char **str);
+char				*join_args(int c, char **v);
+void				ft_err_join(void);
 #endif

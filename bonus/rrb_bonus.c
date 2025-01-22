@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ss.c                                               :+:      :+:    :+:   */
+/*   rrb_bonus.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/15 20:38:10 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 22:09:22 by zbouchra         ###   ########.fr       */
+/*   Created: 2025/01/15 20:31:26 by zbouchra          #+#    #+#             */
+/*   Updated: 2025/01/22 00:44:29 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "push_swap_bonus.h"
 
-void	ss(t_stack **a, t_stack **b)
+void	rrb(t_stack **b)
 {
-	sa(a, 2);
-	sb(b, 2);
-	ft_printf("ss\n");
+	revrev(b);
 }

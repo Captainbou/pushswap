@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sb.c                                               :+:      :+:    :+:   */
+/*   rra_bonus.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/15 20:36:55 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 18:18:37 by zbouchra         ###   ########.fr       */
+/*   Created: 2025/01/15 20:30:50 by zbouchra          #+#    #+#             */
+/*   Updated: 2025/01/22 00:43:08 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "push_swap_bonus.h"
 
-void	sb(t_stack **b, int flag)
+void	rra(t_stack **a)
 {
-	swap(b);
-	if (flag == 1)
-		ft_printf("sb\n");
+	revrev(a);
 }

@@ -1,28 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_arg.c                                        :+:      :+:    :+:   */
+/*   swap_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/20 20:09:36 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/20 20:10:36 by zbouchra         ###   ########.fr       */
+/*   Created: 2025/01/14 15:13:15 by zbouchra          #+#    #+#             */
+/*   Updated: 2025/01/21 17:33:02 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "push_swap_bonus.h"
 
-void	check_arg(char *str)
+void	swap(t_stack **stack)
 {
-	int	i;
+	t_stack	*first;
+	t_stack	*second;
 
-	i = 0;
-	while (str[i])
-	{
-		if (ft_isdigit(str[i]))
-			return ;
-		i++;
-	}
-	ft_putendl_fd("Error", 2);
-	exit(1);
+	if (!*stack || !(*stack)->next)
+		return ;
+	first = *stack;
+	second = (*stack)->next;
+	*stack = second;
+	first->next = second->next;
+	second->next = first;
 }
