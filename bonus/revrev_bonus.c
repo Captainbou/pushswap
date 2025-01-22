@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 17:01:41 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/21 17:30:34 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/22 19:38:07 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	revrev(t_stack **stack)
 	t_stack	*last;
 	t_stack	*prevlast;
 
-	if (!stack)
+	if (!stack || !*stack)
 		return ;
 	first = *stack;
 	last = ft_stlast(*stack);
