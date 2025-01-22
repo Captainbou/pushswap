@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/21 16:22:03 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/22 16:54:01 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/01/22 18:08:45 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ void	ft_listen(t_stack **a, t_stack **b)
 	if (!str)
 		return ;
 	tmp = ft_split(str, '\n');
+	free(str);
 	if (!tmp)
 		ft_err_(str, a, b);
 	do_process(tmp, a, b);
